@@ -19,8 +19,10 @@ function render(){
  status.textContent=canZoom?(original?'原寸表示：スクロールで移動できます':'画像をクリックすると原寸表示'):'原寸で表示しています';
 }
 function toggle(){if(!ready||fit()>=1)return;original=!original;render();stage.scrollTo(0,0);}
-for(const button of document.querySelectorAll('.diary-photo')){
- button.addEventListener('click',()=>{
+document.addEventListener('click',event=>{
+ const button=event.target.closest('.diary-photo');
+ if(!button)return;
+ event.preventDefault();
   opener=button;original=false;ready=false;zoom.disabled=true;
   image.hidden=true;image.style.width='';image.style.height='';
   image.alt=button.dataset.caption||'日記の画像';
@@ -29,8 +31,7 @@ for(const button of document.querySelectorAll('.diary-photo')){
   document.documentElement.style.overflow='hidden';
   dialog.showModal();stage.scrollTo(0,0);
   image.src=button.dataset.full;
- });
-}
+});
 image.addEventListener('load',()=>{if(!dialog.open)return;ready=true;image.hidden=false;render();});
 image.addEventListener('error',()=>{if(dialog.open){ready=false;zoom.disabled=true;status.textContent='画像を読み込めませんでした。';}});
 image.addEventListener('click',toggle);zoom.addEventListener('click',toggle);
