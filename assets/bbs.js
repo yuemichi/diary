@@ -56,8 +56,7 @@
     const ms = Date.parse(row.created_at);
     if (!Number.isFinite(ms)) return;
     seen.add(row.id);
-    const stamp = new Date(ms + 9*3600000).toISOString();
-    const day = stamp.slice(0,10);
+    const day = new Date(ms + 9*3600000).toISOString().slice(0,10);
     if (lastDay !== day) {
       list.append(element('h2','year fragment-day',day));
       lastDay = day;
@@ -67,12 +66,13 @@
     const author = mine ? (root.dataset.author.trim() || login) : login;
     const post = element('article','fragment-item','');
     const meta = element('div','bbs-meta','');
-    const time = element('a','bbs-time',stamp.slice(11,16));
-    time.href = web + '#issuecomment-' + row.id;
-    time.rel = 'noopener noreferrer';
-    time.target = '_blank';
-    time.title = 'GitHubでこのコメントを開く';
-    meta.append(element('bdi',mine ? 'bbs-owner' : 'bbs-name',author),time);
+    const permalink = element('a','','');
+    permalink.href = web + '#issuecomment-' + row.id;
+    permalink.rel = 'noopener noreferrer';
+    permalink.target = '_blank';
+    permalink.title = 'GitHubでこのコメントを開く';
+    permalink.append(element('bdi',mine ? 'bbs-owner' : 'bbs-name',author));
+    meta.append(permalink);
     post.append(meta,commentBody(row.body));
     list.append(post);
   }
