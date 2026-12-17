@@ -33,6 +33,24 @@ main{position:relative;z-index:10;max-width:896px;margin:0 auto;padding:40px 32p
 .section-tabs a[aria-current="page"]{color:var(--light);border-bottom-color:var(--light)}
 .section-tabs a:focus-visible{outline:2px solid var(--light);outline-offset:6px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.bbs-intro,.bbs-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.bbs-intro{justify-content:space-between}
+.bbs-help,.bbs-meta,.bbs-source,#bbs-status{color:var(--muted);font-size:.84rem;line-height:1.8}
+.bbs-help{margin:6px 0 32px}
+.bbs-meta{margin-bottom:6px;gap:12px;overflow-wrap:anywhere}
+.bbs-meta .bbs-time,.bbs-source a{color:inherit;font-variant-numeric:tabular-nums}
+.bbs-owner,#bbs-write,.bbs-time:hover,.bbs-source a:hover{color:var(--light)}
+#bbs-write{font-size:.9rem}
+#bbs-more{background:none;border:0;color:var(--light);font:inherit;padding:14px 0;cursor:pointer}
+#bbs-more:disabled{opacity:.5}
+#bbs-status:not(:empty),.bbs-source{margin-top:24px}
+.bbs-source{text-align:right}
+.bbs-rest,.bbs-rest>summary{display:inline}
+.bbs-rest>summary{cursor:pointer;color:var(--light);list-style:none;padding:0 .3em}
+.bbs-rest>summary::-webkit-details-marker{display:none}
+.bbs-rest>summary:is(:hover,:focus-visible){text-decoration:underline}
+.bbs-rest[open] .bbs-expand,.bbs-rest:not([open]) .bbs-collapse{display:none}
+#bbs .fragment-item{animation:none}
 .fragment-item{margin:0 auto;padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
 .fragment-item.is-target{outline:1px solid var(--light);outline-offset:6px}
 .fragment-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2}
@@ -215,7 +233,7 @@ body{font-size:16.0px}.brand{font-size:36.0px}
 article h2{font-size:24.0px}time{font-size:14.0px}.row time{font-size:12.0px}
 figcaption.photo-caption{font-size:14.0px}.text-link time{font-size:12.0px}
 .row:hover,.row:focus-visible{color:var(--hover-color,var(--light))}
-@media(max-width:767px){.brand{font-size:32.0px}.entry-title{font-size:20.0px}article h1{font-size:26.0px}}</style></head><body><header class="site"><div class="brand-block"><a class="brand" href="index.html">AMICA! v2</a></div></header><main><nav class="section-tabs" aria-label="サイトのページ"><a href="index.html">日誌</a><a href="gallery.html">アルバム</a><a href="rkgk/index.html">４コマ</a><a href="fragments/index.html">呟き</a><a href="links.html">リンク</a></nav><h1 class="visually-hidden">TEXT</h1>
+@media(max-width:767px){.brand{font-size:32.0px}.entry-title{font-size:20.0px}article h1{font-size:26.0px}}</style></head><body><header class="site"><div class="brand-block"><a class="brand" href="index.html">AMICA! v2</a></div></header><main><nav class="section-tabs" aria-label="サイトのページ"><a href="index.html">日誌</a><a href="gallery.html">アルバム</a><a href="rkgk/index.html">４コマ</a><a href="fragments/index.html">呟き</a><a href="links.html">リンク</a><a href="bbs.html">BBS（仮）</a></nav><h1 class="visually-hidden">TEXT</h1>
 <p>まだ公開された記事はありません。</p></main><footer><div class="footer-inner">&copy; 2026 AMICA! v2 / <a class="footer-author" href="https://x.com/yuemichitaka">@yuemichitaka</a> <button type="button" id="rss-copy" class="rss-link" data-feed-url="https://yuemichi.github.io/diary/feed.xml" title="RSSのURLをコピー" aria-label="RSSのURLをコピー">RSS</button><span id="rss-copy-status" class="rss-status" role="status"></span><noscript>RSSのURL：https://yuemichi.github.io/diary/feed.xml</noscript></div></footer><script>(function () {
   'use strict';
   const button = document.getElementById('rss-copy');
